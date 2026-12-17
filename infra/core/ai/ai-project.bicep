@@ -97,6 +97,7 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = {
   name: aiFoundryProjectName
   parent: aiAccount
   location: location
+  dependsOn: [modelDeployments]
   identity: {
     type: 'SystemAssigned'
   }
@@ -113,7 +114,7 @@ resource aiFoundryAccountCapabilityHost 'Microsoft.CognitiveServices/accounts/ca
     capabilityHostKind: 'Agents'
     // IMPORTANT: this is required to enable hosted agents deployment
     // if no BYO Net is provided
-    enablePublicHostingEnvironment: true
+    enablePublicHostingEnvironment: false
   }
 }
 
